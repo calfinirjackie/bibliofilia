@@ -152,4 +152,4 @@ Explicación larga, bien estructurada, como se describió en el punto 4.
 
 Que me sirva como “guía de estudio” para entender cómo funciona todo el flujo a nivel técnico.
 
-En base a toda esta solicitud, refactoriza y explica el flujo de login.
+En base a toda esta solicitud, refactoriza y explica el flujo de libro.

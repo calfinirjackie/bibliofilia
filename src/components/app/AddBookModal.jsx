@@ -3,14 +3,44 @@ import { booksService } from '../../services/booksService'
 import { authService } from '../../services/authService'
 import { validateRequired } from '../../utils/formValidation'
 
+/**
+ * AddBookModal - Modal para agregar libros a la biblioteca
+ *
+ * Este modal tiene dos "pasos" o modos:
+ * 1. BÚSQUEDA (step = 'search'):
+ *    - El usuario busca si el libro ya existe en el sistema
+ *    - Si lo encuentra, lo agrega directamente
+ *
+ * 2. CREACIÓN MANUAL (step = 'manual'):
+ *    - Si el libro no existe, el usuario lo crea desde cero
+ *    - Debe llenar un formulario con título, autor, páginas, etc.
+ *
+ * Props:
+ * @param {boolean} show - Si el modal debe estar visible
+ * @param {Function} onHide - Callback para cerrar el modal
+ * @param {Function} onBookAdded - Callback que se ejecuta cuando se agrega un libro
+ */
 function AddBookModal({ show, onHide, onBookAdded }) {
-  const [step, setStep] = useState('search') // 'search' or 'manual'
+  // ============================================================
+  // ESTADO DEL COMPONENTE
+  // ============================================================
+
+  // step: Controla qué "pantalla" del modal se muestra ('search' o 'manual')
+  const [step, setStep] = useState('search')
+
+  // searchQuery: Texto que el usuario escribe en el buscador
   const [searchQuery, setSearchQuery] = useState('')
+
+  // searchResults: Array con los libros encontrados en la búsqueda
   const [searchResults, setSearchResults] = useState([])
+
+  // isSearching: Indica si estamos buscando libros en la API
   const [isSearching, setIsSearching] = useState(false)
+
+  // isCreating: Indica si estamos creando/agregando un libro
   const [isCreating, setIsCreating] = useState(false)
   
-  // Manual book form
+  // Formulario para crear un libro manualmente
   const [bookForm, setBookForm] = useState({
     title: '',
     author: '',
@@ -19,8 +49,21 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     isbn: '',
     publishYear: ''
   })
+
+  // formErrors: Objeto con los errores de validación del formulario
   const [formErrors, setFormErrors] = useState({})
 
+  // ============================================================
+  // FUNCIONES DE UTILIDAD
+  // ============================================================
+
+  /**
+   * Resetea todos los estados del modal a sus valores iniciales
+   *
+   * Se llama cuando:
+   * - Se cierra el modal
+   * - Se agrega un libro exitosamente
+   */
   const resetModal = () => {
     setStep('search')
     setSearchQuery('')
@@ -36,6 +79,21 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     setFormErrors({})
   }
 
+  // ============================================================
+  // FUNCIONES DE BÚSQUEDA
+  // ============================================================
+
+  /**
+   * Busca libros en la base de datos del sistema
+   *
+   * Flujo:
+   * 1. Validar que haya texto en el buscador
+   * 2. Llamar a getAllBooks() para obtener todos los libros
+   * 3. Filtrar localmente los libros que coincidan con la búsqueda
+   * 4. Actualizar searchResults con los libros encontrados
+   *
+   * NOTA: Se hace filtrado local porque la API no tiene endpoint de búsqueda
+   */
   const handleSearch = async () => {
     if (!searchQuery.trim()) return
 
@@ -64,6 +122,22 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     }
   }
 
+  /**
+   * Agrega un libro existente a la biblioteca del usuario
+   *
+   * Este método se usa cuando el usuario encuentra un libro
+   * en los resultados de búsqueda y hace clic en "Agregar"
+   *
+   * Flujo:
+   * 1. Obtener el ID del usuario actual
+   * 2. Llamar a linkUserToBook() para crear la relación
+   * 3. Si tiene éxito:
+   *    - Llamar a onBookAdded() para actualizar la UI del padre
+   *    - Cerrar el modal
+   *    - Resetear los estados
+   *
+   * @param {Object} book - El libro a agregar
+   */
   const handleAddExistingBook = async (book) => {
     setIsCreating(true)
     try {
@@ -76,11 +150,15 @@ function AddBookModal({ show, onHide, onBookAdded }) {
         return
       }
 
+      // Vincular el libro al usuario
       const result = await booksService.linkUserToBook(book.id, userId)
 
       if (result.success) {
+        // Notificar al componente padre que se agregó el libro
         onBookAdded(result.data)
+        // Cerrar el modal
         onHide()
+        // Limpiar el estado del modal
         resetModal()
       } else {
         alert('Error al agregar el libro: ' + result.error)
@@ -93,14 +171,29 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     }
   }
 
+  // ============================================================
+  // FUNCIONES DE FORMULARIO (CREACIÓN MANUAL)
+  // ============================================================
+
+  /**
+   * Maneja cambios en los campos del formulario
+   *
+   * Cuando el usuario escribe en cualquier campo:
+   * 1. Actualizar el valor en el estado
+   * 2. Limpiar el error de validación de ese campo (si existe)
+   *
+   * @param {Event} e - Evento del input
+   */
   const handleFormChange = (e) => {
     const { name, value } = e.target
+
+    // Actualizar el valor del campo
     setBookForm(prev => ({
       ...prev,
       [name]: value
     }))
 
-    // Clear field error
+    // Limpiar el error de este campo si existía
     if (formErrors[name]) {
       setFormErrors(prev => ({
         ...prev,
@@ -109,34 +202,71 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     }
   }
 
+  /**
+   * Valida el formulario de creación de libro
+   *
+   * Reglas de validación:
+   * - Título: requerido
+   * - Autor: requerido
+   * - Páginas: requerido y debe ser un número mayor a 0
+   * - ISBN: requerido
+   *
+   * @returns {boolean} true si el formulario es válido, false si tiene errores
+   */
   const validateBookForm = () => {
     const errors = {}
 
+    // Validar título
     if (!validateRequired(bookForm.title)) {
       errors.title = 'El título es requerido'
     }
 
+    // Validar autor
     if (!validateRequired(bookForm.author)) {
       errors.author = 'El autor es requerido'
     }
 
+    // Validar número de páginas
     if (!validateRequired(bookForm.totalPages)) {
       errors.totalPages = 'El número de páginas es requerido'
     } else if (isNaN(bookForm.totalPages) || parseInt(bookForm.totalPages) <= 0) {
       errors.totalPages = 'Debe ser un número mayor a 0'
     }
 
+    // Validar ISBN
     if (!validateRequired(bookForm.isbn)) {
       errors.isbn = 'El ISBN es requerido'
     }
 
+    // Actualizar el estado de errores
     setFormErrors(errors)
+
+    // Retornar true si no hay errores
     return Object.keys(errors).length === 0
   }
 
+  /**
+   * Crea un nuevo libro y lo agrega a la biblioteca del usuario
+   *
+   * Este es un flujo de DOS PASOS:
+   *
+   * PASO 1: Crear el libro en el sistema
+   * 1. Validar el formulario
+   * 2. Obtener el ID del usuario actual
+   * 3. Preparar los datos del libro
+   * 4. Llamar a createBookInAPI() para crear el libro
+   *
+   * PASO 2: Vincular el libro al usuario
+   * 5. Usar el ID del libro recién creado
+   * 6. Llamar a linkUserToBook() para agregarlo a la biblioteca
+   * 7. Si todo sale bien, notificar al padre y cerrar el modal
+   *
+   * @param {Event} e - Evento del submit del formulario
+   */
   const handleCreateBook = async (e) => {
     e.preventDefault()
     
+    // Validar que el formulario esté correcto
     if (!validateBookForm()) return
 
     setIsCreating(true)
@@ -150,7 +280,7 @@ function AddBookModal({ show, onHide, onBookAdded }) {
         return
       }
 
-      // Crear el libro en la API
+      // PASO 1: Crear el libro en la API
       const bookData = {
         title: bookForm.title.trim(),
         author: bookForm.author.trim(),
@@ -162,10 +292,11 @@ function AddBookModal({ show, onHide, onBookAdded }) {
       const createResult = await booksService.createBookInAPI(bookData)
 
       if (createResult.success) {
-        // Vincular el libro al usuario
+        // PASO 2: Vincular el libro al usuario
         const linkResult = await booksService.linkUserToBook(createResult.data.id, userId)
 
         if (linkResult.success) {
+          // Todo salió bien, notificar al padre
           onBookAdded(linkResult.data)
           onHide()
           resetModal()
@@ -183,6 +314,11 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     }
   }
 
+  /**
+   * Maneja el evento de presionar Enter en el campo de búsqueda
+   *
+   * @param {KeyboardEvent} e - Evento del teclado
+   */
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && step === 'search') {
       e.preventDefault()
@@ -190,12 +326,18 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     }
   }
 
+  // ============================================================
+  // RENDERIZADO DEL COMPONENTE
+  // ============================================================
+
+  // Si el modal no debe mostrarse, no renderizar nada
   if (!show) return null
 
   return (
     <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
       <div className="modal-dialog modal-lg">
         <div className="modal-content">
+          {/* Header del modal - muestra el título según el paso actual */}
           <div className="modal-header">
             <h5 className="modal-title">
               {step === 'search' ? 'Agregar libro' : 'Crear libro manualmente'}
@@ -212,6 +354,7 @@ function AddBookModal({ show, onHide, onBookAdded }) {
           </div>
           
           <div className="modal-body">
+            {/* PASO 1: Búsqueda de libros existentes */}
             {step === 'search' ? (
               <div>
                 {/* Search step */}
