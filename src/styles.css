@@ -1,0 +1,326 @@
+/* Variables Paleta de colores */
+:root {
+
+/* Cambio de colores predeterminados */
+
+  --brand-primary: #BFE3D0;
+  --brand-secondary: #C9C7E8;
+  --brand-success: #C7F0D8;
+  --brand-danger: #F7C2C2;
+  --brand-text: #2B2B2B;
+  --brand-bg: #FFF7F0;
+  --brand-card: #F3F6F8;
+
+  --bs-primary: #BFE3D0;
+  --bs-primary-rgb: 191, 227, 208;
+  --bs-secondary: #C9C7E8;
+  --bs-secondary-rgb: 201, 199, 232;
+  --bs-success: #C7F0D8;
+  --bs-success-rgb: 199, 240, 216;
+  --bs-danger: #F7C2C2;
+  --bs-danger-rgb: 247, 194, 194;
+  --bs-body-color: #2B2B2B;
+  --bs-body-bg: #FFF7F0;
+
+  /* Fuentes */
+  --font-serif: 'Lucida Console', serif;
+  --font-sans: 'Lucida Console', sans-serif;
+
+}
+/* Se setea que el body completo tenga misma fuente, fondo y color de letra */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+}
+
+/* Etiquetas de textos con la misma fuente */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.display-3 {
+  font-weight: 700;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--brand-primary);
+  color: var(--brand-text);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Header */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: rgba(255, 247, 240, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(191, 227, 208, 0.3);
+  height: var(--header-height);
+}
+
+.lp-header .navbar {
+  padding: 1rem 0;
+}
+
+.lp-header .nav-link {
+  font-weight: 500;
+  color: var(--brand-text);
+  border-radius: 6px;
+  padding: 0.5rem 1rem !important;
+}
+
+.lp-header .nav-link:hover {
+  color: var(--brand-primary);
+}
+
+/* Menu boton */
+.lp-header .btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.lp-header .btn-primary:hover {
+  background-color: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+}
+
+/* Section scroll offset */
+section {
+  scroll-margin-top: var(--header-height);
+}
+
+/* Hero Section */
+.lp-hero {
+  background: linear-gradient(135deg, var(--brand-bg) 0%, rgba(191, 227, 208, 0.1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23BFE3D0" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23C9C7E8" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+.lp-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-hero h1 {
+  color: var(--brand-text);
+  margin-bottom: 1.5rem;
+}
+
+.lp-hero .lead {
+  font-weight: 400;
+}
+
+.lp-hero .btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--brand-text);
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(191, 227, 208, 0.4);
+}
+
+.lp-hero .btn-primary:hover {
+  background-color: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  box-shadow: 0 6px 20px rgba(255, 215, 184, 0.4);
+}
+
+/* How it works Section */
+.lp-howitworks {
+  background-color: white;
+}
+
+.lp-howitworks h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.lp-card {
+  background-color: var(--brand-card);
+  border-radius: 12px;
+}
+
+.lp-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.lp-card__icon {
+  color: var(--brand-primary);
+}
+
+.lp-card h3 {
+  color: var(--brand-text);
+  font-family: var(--font-serif);
+}
+
+.lp-card p {
+  color: rgba(43, 43, 43, 0.7);
+  font-size: 0.95rem;
+}
+
+/* Signup Section */
+.lp-signup {
+  background: linear-gradient(135deg, rgba(201, 199, 232, 0.1) 0%, rgba(191, 227, 208, 0.1) 100%);
+}
+
+.lp-signup h2 {
+  font-size: 2.5rem;
+}
+
+.lp-signup .form-control {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background-color: white;
+}
+
+/* Cuándo das click, cambia el borde de los campos*/
+.lp-signup .form-control:focus {
+  border-color: var(--brand-primary);
+}
+/* entradas inválidas y válidas en el formulario, con alerta o check*/
+.lp-signup .form-control.is-invalid {
+  border-color: var(--brand-danger);
+}
+
+.lp-signup .form-control.is-valid {
+  border-color: var(--brand-success);
+}
+/* +56 */
+.lp-signup .input-group-text {
+  background-color: var(--brand-primary);
+  border: 2px solid rgba(191, 227, 208, 0.3);
+  font-weight: 600;
+}
+/* check seleccionados o no seleccionados con alerta o check*/
+.lp-signup .form-check-input:checked {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.lp-signup .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(191, 227, 208, 0.25);
+}
+
+.lp-signup .btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+/* Config del boton enviar cuando haces hover y no está disabled (campos error)*/
+.lp-signup .btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+}
+/* Config del boton enviar cuando haces hover y está disabled (campos ok)*/
+.lp-signup .btn-primary:disabled {
+  background-color: rgba(191, 227, 208, 0.5);
+  border-color: rgba(191, 227, 208, 0.5);
+}
+/* Estilos para mensajes de entrada erronea en los campos*/
+.lp-signup .invalid-feedback {
+  color: var(--brand-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+/* Estilos para mensajes de entrada correcta en los campos*/
+.lp-signup .alert-success {
+  background-color: var(--brand-success);
+  border-color: var(--brand-success);
+  color: var(--brand-text);
+}
+
+.lp-signup .alert-danger {
+  background-color: var(--brand-danger);
+  border-color: var(--brand-danger);
+  color: var(--brand-text);
+}
+
+/* FAQ Section */
+.lp-faq {
+  background-color: white;
+}
+/* Estilo Título */
+.lp-faq h2 {
+  font-size: 2.5rem;
+}
+/* Estilo acordeón */
+.lp-faq .accordion-item {
+  border: 1px solid rgba(191, 227, 208, 0.3);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background-color: var(--brand-card);
+}
+/* Estilo titulos acordeón */
+.lp-faq .accordion-button {
+  background-color: transparent;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: none;
+  padding: 1.25rem 1.5rem;
+}
+/* Estilo titulos acordeón cuando le das click */
+.lp-faq .accordion-button:not(.collapsed) {
+  background-color: var(--brand-primary);
+  color: var(--brand-text);
+}
+
+.lp-faq .accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(191, 227, 208, 0.25);
+}
+
+.lp-faq .accordion-body {
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Botones para avanzar */
+.lp-next {
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: 2px solid var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.lp-next:hover {
+  background-color: var(--brand-secondary);
+  border: 2px solid var(--brand-secondary);
+}
+
+/* Footer */
+footer {
+  background-color: var(--brand-card) !important;
+  border-top: 1px solid rgba(191, 227, 208, 0.3);
+}
+
+footer a:hover {
+  color: var(--brand-primary) !important;
+}
+

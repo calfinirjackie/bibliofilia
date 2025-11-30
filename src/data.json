@@ -1,0 +1,52 @@
+{
+  "howItWorks": [
+    {
+      "icon": "bi-book-half",
+      "title": "Información del libro actual",
+      "description": "Libro físico o digital, páginas de progreso, colección a la que pertenece"
+    },
+    {
+      "icon": "bi-stopwatch",
+      "title": "Timer de lectura",
+      "description": "Sesiones con temporizador que grabarán tus progresos."
+    },
+    {
+      "icon": "bi-journal-check",
+      "title": "Registro de libros leídos",
+      "description": "Historial, reportes, tus opiniones, notas y objetivos de lectura."
+    },
+    {
+      "icon": "bi-collection",
+      "title": "Colecciones",
+      "description": "Sagas, géneros, autores, categoriza por libros físicos o digitales"
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq1",
+      "question": "¿Cuándo estará disponible la app?",
+      "answer": "Estamos trabajando para lanzar Bibliofilia en los próximos meses. Los usuarios registrados serán los primeros en recibir acceso anticipado."
+    },
+    {
+      "id": "faq2",
+      "question": "¿La app será gratuita?",
+      "answer": "Tendremos una versión gratuita con funciones básicas y una versión premium con características avanzadas como sincronización en la nube y estadísticas detalladas."
+    },
+    {
+      "id": "faq3",
+      "question": "¿Estará disponible para iOS y Android?",
+      "answer": "Sí, Bibliofilia estará disponible tanto para iOS como para Android desde el lanzamiento."
+    },
+    {
+      "id": "faq4",
+      "question": "¿Puedo importar mi lista actual de libros?",
+      "answer": "Estamos trabajando en opciones de importación desde Goodreads y otras plataformas populares para facilitar la migración de tu biblioteca actual."
+    },
+    {
+      "id": "faq5",
+      "question": "¿Cómo protegen mis datos personales?",
+      "answer": "La privacidad es fundamental para nosotros. Todos los datos se almacenan de forma segura y nunca compartimos información personal con terceros. Puedes revisar nuestra política de privacidad para más detalles."
+    }
+  ]
+}
+

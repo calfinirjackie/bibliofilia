@@ -1,0 +1,1267 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "API Gestión de Libros - Bibliofilia",
+    "description": "API REST para la gestión de libros, colecciones, usuarios y sesiones de lectura",
+    "contact": {
+      "name": "Equipo Bibliofilia",
+      "email": "contacto@bibliofilia.com"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Servidor de Desarrollo"
+    },
+    {
+      "url": "https://api.bibliofilia.com",
+      "description": "Servidor de Producción"
+    }
+  ],
+  "security": [
+    {
+      "bearer-jwt": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Libros",
+      "description": "APIs para la gestión de libros"
+    },
+    {
+      "name": "Sesiones de Lectura",
+      "description": "APIs para gestionar las sesiones de lectura de usuarios"
+    },
+    {
+      "name": "Colecciones",
+      "description": "APIs para la gestión de colecciones de libros"
+    }
+  ],
+  "paths": {
+    "/libro/{id}": {
+      "get": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Obtener libro por ID",
+        "description": "Busca un libro específico por su ID",
+        "operationId": "getLibroById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Libro no encontrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Libro encontrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Actualizar un libro",
+        "description": "Actualiza la información de un libro existente",
+        "operationId": "actualizarLibro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Nuevos datos del libro",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Libro"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Libro no encontrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Libro actualizado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Eliminar un libro",
+        "description": "Elimina un libro del sistema",
+        "operationId": "eliminarLibro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Libro eliminado exitosamente"
+          }
+        }
+      }
+    },
+    "/coleccion/{id}": {
+      "put": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Actualizar una colección",
+        "description": "Actualiza la información de una colección existente",
+        "operationId": "actualizarColeccion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Nuevos datos de la colección",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Coleccion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Colección no encontrada",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coleccion"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Colección actualizada exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coleccion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/terminar": {
+      "post": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Terminar sesión de lectura",
+        "description": "Actualiza una sesión de lectura existente con el tiempo total acumulado y la página final. Esta es la única forma de incrementar los datos de la sesión.",
+        "operationId": "terminarSesionLectura",
+        "requestBody": {
+          "description": "Datos para terminar la sesión de lectura",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TerminarSesionLecturaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Sesión no encontrada para ese usuario y libro"
+          },
+          "200": {
+            "description": "Sesión actualizada exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/iniciar": {
+      "post": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Iniciar sesión de lectura",
+        "description": "Crea una nueva sesión de lectura si no existe, o retorna la sesión existente sin modificarla. La sesión es única por usuario-libro.",
+        "operationId": "iniciarSesionLectura",
+        "requestBody": {
+          "description": "Datos para iniciar la sesión de lectura",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IniciarSesionLecturaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Sesión creada o existente retornada exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Libro o usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/libro": {
+      "get": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Obtener todos los libros",
+        "description": "Retorna una lista de todos los libros registrados",
+        "operationId": "getAllLibros",
+        "responses": {
+          "200": {
+            "description": "Lista de libros obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Libro"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Crear un nuevo libro",
+        "description": "Registra un nuevo libro en el sistema",
+        "operationId": "crearLibro",
+        "requestBody": {
+          "description": "Datos del libro a crear",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Libro"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Libro creado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Libro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/libro/{idLibro}/usuarios/{idUsuario}": {
+      "post": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Vincular usuario a un libro",
+        "description": "Asocia un usuario a un libro",
+        "operationId": "vincularUsuarioAlLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario vinculado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibroUsuario"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Desvincular usuario de un libro",
+        "description": "Elimina la asociación entre un usuario y un libro",
+        "operationId": "desvincularUsuarioDelLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario desvinculado exitosamente"
+          }
+        }
+      }
+    },
+    "/libro/{idLibro}/colecciones/{idColeccion}": {
+      "post": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Agregar colección a un libro",
+        "description": "Asocia una colección existente a un libro",
+        "operationId": "agregarColeccionAlLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Colección agregada exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibroColeccion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Eliminar colección de un libro",
+        "description": "Desasocia una colección de un libro",
+        "operationId": "eliminarColeccionDelLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Colección eliminada exitosamente"
+          }
+        }
+      }
+    },
+    "/coleccion": {
+      "post": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Crear una nueva colección",
+        "description": "Registra una nueva colección en el sistema",
+        "operationId": "crearColeccion",
+        "requestBody": {
+          "description": "Datos de la colección a crear",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Coleccion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Colección creada exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coleccion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coleccion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coleccion/{idColeccion}/libros/{idLibro}": {
+      "post": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Agregar libro a una colección",
+        "description": "Asocia un libro existente a una colección",
+        "operationId": "agregarLibroAColeccion",
+        "parameters": [
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Libro agregado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibroColeccion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Eliminar libro de una colección",
+        "description": "Desasocia un libro de una colección",
+        "operationId": "eliminarLibroDeColeccion",
+        "parameters": [
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Libro eliminado de la colección exitosamente"
+          }
+        }
+      }
+    },
+    "/sesion-lectura": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Obtener todas las sesiones de lectura",
+        "description": "Retorna una lista con todas las sesiones de lectura registradas",
+        "operationId": "obtenerTodasLasSesiones",
+        "responses": {
+          "200": {
+            "description": "Lista de sesiones obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SesionLectura"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/{id}": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Obtener sesión por ID",
+        "description": "Busca una sesión de lectura por su ID único",
+        "operationId": "obtenerSesionPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la sesión de lectura",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Sesión no encontrada",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sesión encontrada",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/usuario/{idUsuario}": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Obtener sesiones por usuario",
+        "description": "Retorna todas las sesiones de lectura de un usuario específico",
+        "operationId": "obtenerSesionesPorUsuario",
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de sesiones del usuario obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SesionLectura"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/usuario/{idUsuario}/tiempo-total": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Calcular tiempo total de lectura de un usuario",
+        "description": "Suma el tiempo total de lectura (en segundos) acumulado por un usuario en todas sus sesiones",
+        "operationId": "calcularTiempoTotalUsuario",
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tiempo total calculado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/usuario/{idUsuario}/libro/{idLibro}": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Obtener sesión única por usuario y libro",
+        "description": "Retorna la sesión única de lectura para un usuario y libro específicos. Como la relación es única, retorna un objeto o 404.",
+        "operationId": "obtenerSesionPorUsuarioYLibro",
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "No existe sesión para ese usuario y libro",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sesión encontrada",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SesionLectura"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/libro/{idLibro}": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Obtener sesiones por libro",
+        "description": "Retorna todas las sesiones de lectura de un libro específico",
+        "operationId": "obtenerSesionesPorLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de sesiones del libro obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SesionLectura"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sesion-lectura/libro/{idLibro}/tiempo-total": {
+      "get": {
+        "tags": [
+          "Sesiones de Lectura"
+        ],
+        "summary": "Calcular tiempo total de lectura de un libro",
+        "description": "Suma el tiempo total de lectura (en segundos) acumulado por todos los usuarios en un libro específico",
+        "operationId": "calcularTiempoTotalLibro",
+        "parameters": [
+          {
+            "name": "idLibro",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tiempo total calculado exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/libro/{id}/colecciones": {
+      "get": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Obtener colecciones de un libro",
+        "description": "Retorna todas las colecciones asociadas a un libro",
+        "operationId": "getColeccionesByLibro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del libro",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de colecciones obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Coleccion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/libro/usuarios/{idUsuario}": {
+      "get": {
+        "tags": [
+          "Libros"
+        ],
+        "summary": "Obtener libros de un usuario",
+        "description": "Retorna todos los libros asociados a un usuario específico",
+        "operationId": "obtenerLibrosPorUsuario",
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de libros del usuario obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Libro"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coleccion/{idColeccion}/libros": {
+      "get": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Obtener libros de una colección",
+        "description": "Retorna todos los libros que pertenecen a una colección",
+        "operationId": "getLibrosByColeccion",
+        "parameters": [
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de libros obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Libro"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coleccion/usuarios/{idUsuario}": {
+      "get": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Obtener colecciones de un usuario",
+        "description": "Retorna todas las colecciones que pertenecen a un usuario específico",
+        "operationId": "getColeccionesByUsuario",
+        "parameters": [
+          {
+            "name": "idUsuario",
+            "in": "path",
+            "description": "ID del usuario",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de colecciones obtenida exitosamente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Coleccion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coleccion/{idColeccion}": {
+      "delete": {
+        "tags": [
+          "Colecciones"
+        ],
+        "summary": "Eliminar una colección",
+        "description": "Elimina una colección del sistema",
+        "operationId": "eliminarColeccion",
+        "parameters": [
+          {
+            "name": "idColeccion",
+            "in": "path",
+            "description": "ID de la colección",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Colección eliminada exitosamente"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Coleccion": {
+        "type": "object",
+        "properties": {
+          "idColeccion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/Usuario"
+          },
+          "libros": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Libro"
+            }
+          }
+        }
+      },
+      "Libro": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "autor": {
+            "type": "string"
+          },
+          "paginas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isbn": {
+            "type": "string"
+          },
+          "formato": {
+            "type": "string"
+          },
+          "colecciones": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Coleccion"
+            }
+          }
+        }
+      },
+      "Usuario": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "contrasena": {
+            "type": "string"
+          },
+          "rol": {
+            "type": "string"
+          }
+        }
+      },
+      "TerminarSesionLecturaRequest": {
+        "type": "object",
+        "properties": {
+          "idLibro": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "paginaFin": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tiempoLecturaSeg": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SesionLectura": {
+        "type": "object",
+        "properties": {
+          "idSesionLectura": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "libro": {
+            "$ref": "#/components/schemas/Libro"
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/Usuario"
+          },
+          "fechaHoraInicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tiempoLecturaSeg": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pagInicio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pagFin": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "IniciarSesionLecturaRequest": {
+        "type": "object",
+        "properties": {
+          "idLibro": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "LibroUsuario": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "libro": {
+            "$ref": "#/components/schemas/Libro"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "LibroColeccion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "libro": {
+            "$ref": "#/components/schemas/Libro"
+          },
+          "coleccion": {
+            "$ref": "#/components/schemas/Coleccion"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer-jwt": {
+        "type": "http",
+        "description": "Autenticación JWT. Ingresa el token generado en /auth/login",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
