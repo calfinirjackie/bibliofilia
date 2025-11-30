@@ -49,6 +49,153 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
   - ✅ Flujo 1: Ver la biblioteca (loadBooks, filtros)
   - ✅ Flujo 2: Agregar libro existente (búsqueda, vinculación)
   - ✅ Flujo 3: Crear libro nuevo (validación, dos pasos)
+  - ✅ Flujo 4: Editar libro
+  - ✅ Flujo 5: Eliminar libro
+  - ✅ Flujo 6: Colecciones (crear, agregar libros)
+  - ✅ Conexión entre componentes
+  - ✅ Manejo de errores y casos borde
+  - ✅ Resumen para estudiar
+
+#### 4. RESUMEN_REFACTORIZACION_LIBROS.md
+- **Tema:** Mejoras aplicadas al código de libros
+- **Nivel:** Avanzado
+- **Contenido:**
+  - Diagnóstico del código original
+  - Cambios implementados
+  - Bugs corregidos
+  - Comparación antes/después
+
+---
+
+### ⏱️ Sesiones de Lectura ⭐ NUEVO
+
+#### 5. FLUJO_COMPLETO_SESIONES.md
+- **Tema:** Sistema completo de sesiones de lectura con cronómetro
+- **Nivel:** Intermedio a Avanzado
+- **Páginas:** 80+
+- **Contenido:**
+  - ✅ Arquitectura del sistema de sesiones
+  - ✅ Flujo 1: Buscar libro e iniciar sesión
+  - ✅ Flujo 2: Iniciar cronómetro y leer (useRef, setInterval)
+  - ✅ Flujo 3: Terminar sesión y guardar progreso
+  - ✅ Flujo 4: Exportar estadísticas a Excel
+  - ✅ Conexión entre componentes (Sessions ↔ SessionCard)
+  - ✅ Manejo de cronómetro en tiempo real
+  - ✅ Cleanup y prevención de memory leaks
+  - ✅ Casos especiales (libro completado, reinicio)
+  - ✅ Resumen para estudiar con checklist
+
+#### 6. RESUMEN_REFACTORIZACION_SESIONES.md
+- **Tema:** Mejoras aplicadas al código de sesiones
+- **Nivel:** Avanzado
+- **Contenido:**
+  - Diagnóstico del código original
+  - Cambios implementados en Sessions.jsx
+  - Cambios implementados en SessionCard.jsx
+  - Conceptos clave explicados (useRef, setInterval, cleanup)
+  - Comparación antes/después
+
+---
+
+## 🎯 Rutas de Aprendizaje Recomendadas
+
+### 🟢 Ruta para Principiantes
+1. **FLUJO_COMPLETO_LIBROS.md** (60 min)
+   - Empieza aquí, es más visual y directo
+   - Aprende conceptos básicos de React
+
+2. **FLUJO_LOGIN_COMPLETO.md** (45 min)
+   - Entender autenticación
+   - Conceptos de JWT y localStorage
+
+3. **FLUJO_COMPLETO_SESIONES.md** (50 min)
+   - Conceptos más avanzados
+   - Cronómetros y useRef
+
+### 🟡 Ruta para Desarrolladores con Experiencia
+1. **RESUMEN_REFACTORIZACION_LIBROS.md** (15 min)
+2. **RESUMEN_REFACTORIZACION_LOGIN.md** (10 min)
+3. **RESUMEN_REFACTORIZACION_SESIONES.md** (10 min)
+4. Luego profundizar en los flujos específicos según necesidad
+
+### 🔴 Ruta para Revisión Rápida
+Usa los resúmenes de refactorización para referencia rápida:
+- RESUMEN_REFACTORIZACION_LIBROS.md
+- RESUMEN_REFACTORIZACION_LOGIN.md
+- RESUMEN_REFACTORIZACION_SESIONES.md
+
+---
+
+## 🔍 Búsqueda por Concepto
+
+### Hooks de React
+- **useState:** Todos los flujos
+- **useEffect:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **useRef:** ⭐ FLUJO_COMPLETO_SESIONES (explicación detallada del cronómetro)
+- **useCallback:** FLUJO_COMPLETO_LIBROS (optimización)
+
+### Gestión de Estado
+- **Estados locales:** Todos los flujos
+- **Actualización de arrays:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **Estados de carga:** Todos los flujos
+
+### Comunicación entre Componentes
+- **Props:** Todos los flujos
+- **Callbacks:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **Comunicación padre-hijo:** ⭐ FLUJO_COMPLETO_SESIONES (Sessions ↔ SessionCard)
+
+### Conceptos de JavaScript
+- **Async/Await:** Todos los flujos
+- **Fetch API:** Todos los flujos
+- **setInterval/clearInterval:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Date y timestamps:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Array methods (map, filter):** Todos los flujos
+
+### Conceptos Avanzados
+- **Memory leaks:** ⭐ FLUJO_COMPLETO_SESIONES (cleanup con useEffect)
+- **Cleanup functions:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Referencias (useRef):** ⭐ FLUJO_COMPLETO_SESIONES
+- **Optimización de renders:** FLUJO_COMPLETO_LIBROS
+
+### APIs y Backend
+- **JWT:** FLUJO_LOGIN_COMPLETO
+- **Headers de autenticación:** FLUJO_LOGIN_COMPLETO
+- **Transformación de datos:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **Manejo de errores HTTP:** Todos los flujos
+
+### UI/UX
+- **Modales:** FLUJO_COMPLETO_LIBROS
+- **Formularios:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS
+- **Validación:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS
+- **Cronómetros:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Exportación a Excel:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Scroll automático:** FLUJO_COMPLETO_SESIONES
+- **Búsqueda en tiempo real:** FLUJO_COMPLETO_SESIONES
+
+---
+
+## 📊 Comparación de Flujos
+
+| Aspecto | Login | Libros | Sesiones |
+|---------|-------|--------|----------|
+| **Complejidad** | Media | Media-Alta | Alta |
+| **Componentes** | 3 | 7+ | 2 principales |
+| **Hooks usados** | useState, useEffect | useState, useEffect, useCallback | useState, useEffect, useRef |
+| **APIs externas** | Backend propio | Google Books + Backend | Backend propio |
+| **Conceptos clave** | JWT, localStorage | CRUD, Modales | Cronómetro, Cleanup |
+| **Tiempo lectura** | 45 min | 60 min | 50 min |
+
+---
+
+## 🆕 Últimas Actualizaciones
+
+### 30 de Noviembre, 2025
+- ✨ **NUEVO:** FLUJO_COMPLETO_SESIONES.md
+- ✨ **NUEVO:** RESUMEN_REFACTORIZACION_SESIONES.md
+- 📝 Refactorizados Sessions.jsx y SessionCard.jsx con comentarios detallados
+- 🎯 Documentados conceptos avanzados: useRef, setInterval, cleanup
+- 📊 Agregados diagramas visuales del flujo de sesiones
+- 🔧 Actualizado índice de documentación
   - ✅ Flujo 4: Eliminar libro (desvinculación)
   - ✅ Flujo 5: Iniciar sesión de lectura
   - ✅ Conexión con colecciones
