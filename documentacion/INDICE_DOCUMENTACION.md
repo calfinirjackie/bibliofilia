@@ -67,9 +67,43 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
 
 ---
 
-### ⏱️ Sesiones de Lectura ⭐ NUEVO
+### 📂 Colecciones ⭐ NUEVO ⭐
 
-#### 5. FLUJO_COMPLETO_SESIONES.md
+#### 5. FLUJO_COMPLETO_COLECCIONES.md
+- **Tema:** Sistema completo de organización de libros en colecciones
+- **Nivel:** Intermedio
+- **Páginas:** 200+ líneas
+- **Contenido:**
+  - ✅ ¿Qué son las colecciones? (grupos temáticos de libros)
+  - ✅ Flujo 1: Ver todas las colecciones del usuario
+  - ✅ Flujo 2: Crear una nueva colección
+  - ✅ Flujo 3: Ver detalle de una colección (doble llamada API)
+  - ✅ Flujo 4: Agregar libros a una colección (Promise.all)
+  - ✅ Flujo 5: Quitar un libro de una colección
+  - ✅ Flujo 6: Eliminar una colección completa
+  - ✅ Conexión entre componentes (jerarquía completa)
+  - ✅ Manejo de errores y casos borde
+  - ✅ Diagramas de flujo ASCII detallados
+  - ✅ Ejemplos de transformación de datos (API ↔ Frontend)
+  - ✅ Resumen para estudiar (preguntas de autoevaluación)
+
+#### 6. RESUMEN_REFACTORIZACION_COLECCIONES.md
+- **Tema:** Mejoras aplicadas al código de colecciones
+- **Nivel:** Avanzado
+- **Contenido:**
+  - Diagnóstico del código original
+  - Cambios implementados en Collections.jsx
+  - Cambios implementados en CollectionDetail.jsx
+  - Cambios implementados en CreateCollectionModal.jsx
+  - Cambios implementados en AddBooksToCollectionModal.jsx
+  - Conceptos clave explicados (relaciones, filtrado, Promise.all)
+  - Comparación antes/después
+
+---
+
+### ⏱️ Sesiones de Lectura
+
+#### 7. FLUJO_COMPLETO_SESIONES.md
 - **Tema:** Sistema completo de sesiones de lectura con cronómetro
 - **Nivel:** Intermedio a Avanzado
 - **Páginas:** 80+
@@ -85,7 +119,7 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
   - ✅ Casos especiales (libro completado, reinicio)
   - ✅ Resumen para estudiar con checklist
 
-#### 6. RESUMEN_REFACTORIZACION_SESIONES.md
+#### 8. RESUMEN_REFACTORIZACION_SESIONES.md
 - **Tema:** Mejoras aplicadas al código de sesiones
 - **Nivel:** Avanzado
 - **Contenido:**
@@ -108,20 +142,27 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
    - Entender autenticación
    - Conceptos de JWT y localStorage
 
-3. **FLUJO_COMPLETO_SESIONES.md** (50 min)
+3. **FLUJO_COMPLETO_COLECCIONES.md** (50 min) ⭐ NUEVO
+   - Organización de libros en grupos
+   - Relaciones entre datos
+   - Operaciones en paralelo
+
+4. **FLUJO_COMPLETO_SESIONES.md** (50 min)
    - Conceptos más avanzados
    - Cronómetros y useRef
 
 ### 🟡 Ruta para Desarrolladores con Experiencia
 1. **RESUMEN_REFACTORIZACION_LIBROS.md** (15 min)
 2. **RESUMEN_REFACTORIZACION_LOGIN.md** (10 min)
-3. **RESUMEN_REFACTORIZACION_SESIONES.md** (10 min)
-4. Luego profundizar en los flujos específicos según necesidad
+3. **RESUMEN_REFACTORIZACION_COLECCIONES.md** (10 min) ⭐ NUEVO
+4. **RESUMEN_REFACTORIZACION_SESIONES.md** (10 min)
+5. Luego profundizar en los flujos específicos según necesidad
 
 ### 🔴 Ruta para Revisión Rápida
 Usa los resúmenes de refactorización para referencia rápida:
 - RESUMEN_REFACTORIZACION_LIBROS.md
 - RESUMEN_REFACTORIZACION_LOGIN.md
+- RESUMEN_REFACTORIZACION_COLECCIONES.md ⭐ NUEVO
 - RESUMEN_REFACTORIZACION_SESIONES.md
 
 ---
@@ -130,14 +171,43 @@ Usa los resúmenes de refactorización para referencia rápida:
 
 ### Hooks de React
 - **useState:** Todos los flujos
-- **useEffect:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **useEffect:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
+- **useParams:** ⭐ FLUJO_COMPLETO_COLECCIONES (extracción de ID de URL)
 - **useRef:** ⭐ FLUJO_COMPLETO_SESIONES (explicación detallada del cronómetro)
 - **useCallback:** FLUJO_COMPLETO_LIBROS (optimización)
 
 ### Gestión de Estado
 - **Estados locales:** Todos los flujos
-- **Actualización de arrays:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **Actualización de arrays:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
 - **Estados de carga:** Todos los flujos
+- **Filtrado de arrays:** ⭐ FLUJO_COMPLETO_COLECCIONES (libros disponibles)
+
+### Comunicación entre Componentes
+- **Props:** Todos los flujos
+- **Callbacks:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
+- **Comunicación padre-hijo:** ⭐ FLUJO_COMPLETO_COLECCIONES (Collections ↔ Modales), FLUJO_COMPLETO_SESIONES (Sessions ↔ SessionCard)
+- **Props drilling:** ⭐ FLUJO_COMPLETO_COLECCIONES (collectionId)
+
+### Conceptos de JavaScript
+- **Async/Await:** Todos los flujos
+- **Fetch API:** Todos los flujos
+- **Promise.all:** ⭐ FLUJO_COMPLETO_COLECCIONES (agregar múltiples libros en paralelo)
+- **Array.filter():** ⭐ FLUJO_COMPLETO_COLECCIONES (filtrado de disponibles)
+- **Array.map():** Todos los flujos (transformación de datos)
+- **setInterval/clearInterval:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Date y timestamps:** ⭐ FLUJO_COMPLETO_SESIONES
+
+### Patrones de Diseño
+- **Transformación de datos:** ⭐ FLUJO_COMPLETO_COLECCIONES (API ↔ Frontend)
+- **Operaciones en paralelo:** ⭐ FLUJO_COMPLETO_COLECCIONES (Promise.all)
+- **Confirmaciones de usuario:** FLUJO_COMPLETO_COLECCIONES (eliminar colecciones/libros)
+- **Estados vacíos:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES
+
+### React Router
+- **useNavigate:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **useParams:** ⭐ FLUJO_COMPLETO_COLECCIONES (routing dinámico)
+- **Link:** FLUJO_COMPLETO_COLECCIONES (navegación)
+- **Rutas protegidas:** FLUJO_LOGIN_COMPLETO
 
 ### Comunicación entre Componentes
 - **Props:** Todos los flujos
