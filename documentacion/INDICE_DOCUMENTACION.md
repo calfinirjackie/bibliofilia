@@ -101,9 +101,36 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
 
 ---
 
+### 📊 Estadísticas
+
+#### 7. FLUJO_COMPLETO_ESTADISTICAS.md
+- **Tema:** Sistema completo de estadísticas de lectura con gráficos
+- **Nivel:** Intermedio a Avanzado
+- **Páginas:** 70+
+- **Contenido:**
+  - ✅ Arquitectura del sistema de estadísticas
+  - ✅ Flujo 1: Cargar todas las sesiones del usuario
+  - ✅ Flujo 2: Calcular estadísticas (totales, promedios, tendencias)
+  - ✅ Flujo 3: Generar gráficos interactivos
+  - ✅ Flujo 4: Filtrar por períodos de tiempo
+  - ✅ Transformación de datos para visualización
+  - ✅ Manejo de casos sin datos
+  - ✅ Resumen para estudiar
+
+#### 8. RESUMEN_REFACTORIZACION_ESTADISTICAS.md
+- **Tema:** Mejoras aplicadas al código de estadísticas
+- **Nivel:** Avanzado
+- **Contenido:**
+  - Diagnóstico del código original
+  - Cambios implementados en Statistics.jsx
+  - Conceptos clave explicados (agregaciones, visualización)
+  - Comparación antes/después
+
+---
+
 ### ⏱️ Sesiones de Lectura
 
-#### 7. FLUJO_COMPLETO_SESIONES.md
+#### 9. FLUJO_COMPLETO_SESIONES.md
 - **Tema:** Sistema completo de sesiones de lectura con cronómetro
 - **Nivel:** Intermedio a Avanzado
 - **Páginas:** 80+
@@ -119,7 +146,7 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
   - ✅ Casos especiales (libro completado, reinicio)
   - ✅ Resumen para estudiar con checklist
 
-#### 8. RESUMEN_REFACTORIZACION_SESIONES.md
+#### 10. RESUMEN_REFACTORIZACION_SESIONES.md
 - **Tema:** Mejoras aplicadas al código de sesiones
 - **Nivel:** Avanzado
 - **Contenido:**
@@ -131,6 +158,38 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
 
 ---
 
+### 👤 Perfil de Usuario ⭐ NUEVO ⭐
+
+#### 11. FLUJO_COMPLETO_PERFIL.md
+- **Tema:** Sistema completo de gestión del perfil de usuario
+- **Nivel:** Principiante a Intermedio
+- **Páginas:** 100+
+- **Contenido:**
+  - ✅ ¿Qué es el perfil de usuario?
+  - ✅ Flujo 1: Navegación al perfil
+  - ✅ Flujo 2: Visualización de datos del usuario
+  - ✅ Flujo 3: Edición del perfil (paso a paso detallado)
+  - ✅ Flujo 4: Cerrar sesión
+  - ✅ Validaciones en frontend y backend
+  - ✅ Manejo de errores específicos
+  - ✅ Conexión entre componentes (App ↔ Profile)
+  - ✅ Persistencia en localStorage
+  - ✅ Casos especiales y limitaciones
+  - ✅ Resumen para estudiar con checklist de conceptos
+
+#### 12. RESUMEN_REFACTORIZACION_PERFIL.md
+- **Tema:** Mejoras aplicadas al código del perfil
+- **Nivel:** Intermedio
+- **Contenido:**
+  - Diagnóstico del código original (4 problemas)
+  - Cambios implementados en Profile.jsx
+  - Bugs corregidos (email editable, validación innecesaria)
+  - Mejores prácticas aplicadas
+  - Limitaciones conocidas
+  - Comparación antes/después
+
+---
+
 ## 🎯 Rutas de Aprendizaje Recomendadas
 
 ### 🟢 Ruta para Principiantes
@@ -138,31 +197,38 @@ Consulta el **RESUMEN_REFACTORIZACION** del módulo correspondiente para entende
    - Empieza aquí, es más visual y directo
    - Aprende conceptos básicos de React
 
-2. **FLUJO_LOGIN_COMPLETO.md** (45 min)
+2. **FLUJO_COMPLETO_PERFIL.md** (40 min) ⭐ NUEVO
+   - Formularios simples
+   - Validación básica
+   - Actualización de datos
+
+3. **FLUJO_LOGIN_COMPLETO.md** (45 min)
    - Entender autenticación
    - Conceptos de JWT y localStorage
 
-3. **FLUJO_COMPLETO_COLECCIONES.md** (50 min) ⭐ NUEVO
+4. **FLUJO_COMPLETO_COLECCIONES.md** (50 min)
    - Organización de libros en grupos
    - Relaciones entre datos
    - Operaciones en paralelo
 
-4. **FLUJO_COMPLETO_SESIONES.md** (50 min)
+5. **FLUJO_COMPLETO_SESIONES.md** (50 min)
    - Conceptos más avanzados
    - Cronómetros y useRef
 
 ### 🟡 Ruta para Desarrolladores con Experiencia
 1. **RESUMEN_REFACTORIZACION_LIBROS.md** (15 min)
-2. **RESUMEN_REFACTORIZACION_LOGIN.md** (10 min)
-3. **RESUMEN_REFACTORIZACION_COLECCIONES.md** (10 min) ⭐ NUEVO
-4. **RESUMEN_REFACTORIZACION_SESIONES.md** (10 min)
-5. Luego profundizar en los flujos específicos según necesidad
+2. **RESUMEN_REFACTORIZACION_PERFIL.md** (8 min) ⭐ NUEVO
+3. **RESUMEN_REFACTORIZACION_LOGIN.md** (10 min)
+4. **RESUMEN_REFACTORIZACION_COLECCIONES.md** (10 min)
+5. **RESUMEN_REFACTORIZACION_SESIONES.md** (10 min)
+6. Luego profundizar en los flujos específicos según necesidad
 
 ### 🔴 Ruta para Revisión Rápida
 Usa los resúmenes de refactorización para referencia rápida:
 - RESUMEN_REFACTORIZACION_LIBROS.md
+- RESUMEN_REFACTORIZACION_PERFIL.md ⭐ NUEVO
 - RESUMEN_REFACTORIZACION_LOGIN.md
-- RESUMEN_REFACTORIZACION_COLECCIONES.md ⭐ NUEVO
+- RESUMEN_REFACTORIZACION_COLECCIONES.md
 - RESUMEN_REFACTORIZACION_SESIONES.md
 
 ---
@@ -171,7 +237,7 @@ Usa los resúmenes de refactorización para referencia rápida:
 
 ### Hooks de React
 - **useState:** Todos los flujos
-- **useEffect:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
+- **useEffect:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES, FLUJO_COMPLETO_PERFIL
 - **useParams:** ⭐ FLUJO_COMPLETO_COLECCIONES (extracción de ID de URL)
 - **useRef:** ⭐ FLUJO_COMPLETO_SESIONES (explicación detallada del cronómetro)
 - **useCallback:** FLUJO_COMPLETO_LIBROS (optimización)
@@ -181,12 +247,14 @@ Usa los resúmenes de refactorización para referencia rápida:
 - **Actualización de arrays:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
 - **Estados de carga:** Todos los flujos
 - **Filtrado de arrays:** ⭐ FLUJO_COMPLETO_COLECCIONES (libros disponibles)
+- **Estados de formulario:** ⭐ FLUJO_COMPLETO_PERFIL (formData controlado)
 
 ### Comunicación entre Componentes
 - **Props:** Todos los flujos
-- **Callbacks:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES
-- **Comunicación padre-hijo:** ⭐ FLUJO_COMPLETO_COLECCIONES (Collections ↔ Modales), FLUJO_COMPLETO_SESIONES (Sessions ↔ SessionCard)
+- **Callbacks:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES, FLUJO_COMPLETO_SESIONES, FLUJO_COMPLETO_PERFIL
+- **Comunicación padre-hijo:** ⭐ FLUJO_COMPLETO_COLECCIONES (Collections ↔ Modales), FLUJO_COMPLETO_SESIONES (Sessions ↔ SessionCard), ⭐ FLUJO_COMPLETO_PERFIL (App ↔ Profile)
 - **Props drilling:** ⭐ FLUJO_COMPLETO_COLECCIONES (collectionId)
+- **Estado global:** ⭐ FLUJO_COMPLETO_PERFIL (user en App.jsx)
 
 ### Conceptos de JavaScript
 - **Async/Await:** Todos los flujos
@@ -196,18 +264,28 @@ Usa los resúmenes de refactorización para referencia rápida:
 - **Array.map():** Todos los flujos (transformación de datos)
 - **setInterval/clearInterval:** ⭐ FLUJO_COMPLETO_SESIONES
 - **Date y timestamps:** ⭐ FLUJO_COMPLETO_SESIONES
+- **Optional chaining (?.):** ⭐ FLUJO_COMPLETO_PERFIL
+- **Spread operator (...):** Todos los flujos
+
+### Formularios y Validación
+- **Formularios controlados:** ⭐ FLUJO_COMPLETO_PERFIL (explicación detallada)
+- **Validación frontend:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, ⭐ FLUJO_COMPLETO_PERFIL
+- **Validación backend:** Todos los flujos
+- **Manejo de errores por campo:** ⭐ FLUJO_COMPLETO_PERFIL
+- **onChange y onSubmit:** ⭐ FLUJO_COMPLETO_PERFIL
 
 ### Patrones de Diseño
-- **Transformación de datos:** ⭐ FLUJO_COMPLETO_COLECCIONES (API ↔ Frontend)
+- **Transformación de datos:** ⭐ FLUJO_COMPLETO_COLECCIONES (API ↔ Frontend), ⭐ FLUJO_COMPLETO_PERFIL
 - **Operaciones en paralelo:** ⭐ FLUJO_COMPLETO_COLECCIONES (Promise.all)
-- **Confirmaciones de usuario:** FLUJO_COMPLETO_COLECCIONES (eliminar colecciones/libros)
+- **Confirmaciones de usuario:** FLUJO_COMPLETO_COLECCIONES (eliminar colecciones/libros), ⭐ FLUJO_COMPLETO_PERFIL (cerrar sesión)
 - **Estados vacíos:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES
+- **Modo edición/lectura:** ⭐ FLUJO_COMPLETO_PERFIL
 
 ### React Router
 - **useNavigate:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
 - **useParams:** ⭐ FLUJO_COMPLETO_COLECCIONES (routing dinámico)
 - **Link:** FLUJO_COMPLETO_COLECCIONES (navegación)
-- **Rutas protegidas:** FLUJO_LOGIN_COMPLETO
+- **Rutas protegidas:** FLUJO_LOGIN_COMPLETO, ⭐ FLUJO_COMPLETO_PERFIL
 
 ### Comunicación entre Componentes
 - **Props:** Todos los flujos
@@ -228,38 +306,56 @@ Usa los resúmenes de refactorización para referencia rápida:
 - **Optimización de renders:** FLUJO_COMPLETO_LIBROS
 
 ### APIs y Backend
-- **JWT:** FLUJO_LOGIN_COMPLETO
-- **Headers de autenticación:** FLUJO_LOGIN_COMPLETO
-- **Transformación de datos:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES
+- **JWT:** FLUJO_LOGIN_COMPLETO, ⭐ FLUJO_COMPLETO_PERFIL
+- **Headers de autenticación:** FLUJO_LOGIN_COMPLETO, ⭐ FLUJO_COMPLETO_PERFIL
+- **Transformación de datos:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_SESIONES, ⭐ FLUJO_COMPLETO_PERFIL
 - **Manejo de errores HTTP:** Todos los flujos
+- **localStorage:** FLUJO_LOGIN_COMPLETO, ⭐ FLUJO_COMPLETO_PERFIL (persistencia)
+- **PUT requests:** ⭐ FLUJO_COMPLETO_PERFIL (actualización)
 
 ### UI/UX
-- **Modales:** FLUJO_COMPLETO_LIBROS
-- **Formularios:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS
-- **Validación:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS
+- **Modales:** FLUJO_COMPLETO_LIBROS, FLUJO_COMPLETO_COLECCIONES
+- **Formularios:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, ⭐ FLUJO_COMPLETO_PERFIL
+- **Validación:** FLUJO_LOGIN_COMPLETO, FLUJO_COMPLETO_LIBROS, ⭐ FLUJO_COMPLETO_PERFIL
 - **Cronómetros:** ⭐ FLUJO_COMPLETO_SESIONES
 - **Exportación a Excel:** ⭐ FLUJO_COMPLETO_SESIONES
 - **Scroll automático:** FLUJO_COMPLETO_SESIONES
 - **Búsqueda en tiempo real:** FLUJO_COMPLETO_SESIONES
+- **Modo edición/lectura:** ⭐ FLUJO_COMPLETO_PERFIL
+- **Feedback visual (spinners, mensajes):** ⭐ FLUJO_COMPLETO_PERFIL
 
 ---
 
 ## 📊 Comparación de Flujos
 
-| Aspecto | Login | Libros | Sesiones |
-|---------|-------|--------|----------|
-| **Complejidad** | Media | Media-Alta | Alta |
-| **Componentes** | 3 | 7+ | 2 principales |
-| **Hooks usados** | useState, useEffect | useState, useEffect, useCallback | useState, useEffect, useRef |
-| **APIs externas** | Backend propio | Google Books + Backend | Backend propio |
-| **Conceptos clave** | JWT, localStorage | CRUD, Modales | Cronómetro, Cleanup |
-| **Tiempo lectura** | 45 min | 60 min | 50 min |
+| Aspecto | Login | Libros | Colecciones | Sesiones | Perfil |
+|---------|-------|--------|-------------|----------|--------|
+| **Complejidad** | Media | Media-Alta | Media-Alta | Alta | Baja-Media |
+| **Componentes** | 3 | 7+ | 4 | 2 principales | 1 |
+| **Hooks usados** | useState, useEffect | useState, useEffect, useCallback | useState, useEffect, useParams | useState, useEffect, useRef | useState |
+| **APIs externas** | Backend propio | Google Books + Backend | Backend propio | Backend propio | Backend propio |
+| **Conceptos clave** | JWT, localStorage | CRUD, Modales | Relaciones, Promise.all | Cronómetro, Cleanup | Formularios, Validación |
+| **Tiempo lectura** | 45 min | 60 min | 50 min | 50 min | 40 min |
+| **Ideal para** | Principiantes | Intermedios | Intermedios | Avanzados | Principiantes |
 
 ---
 
 ## 🆕 Últimas Actualizaciones
 
-### 30 de Noviembre, 2025
+### 30 de Noviembre, 2025 - Tarde
+- ✨ **NUEVO:** FLUJO_COMPLETO_PERFIL.md (100+ páginas)
+- ✨ **NUEVO:** RESUMEN_REFACTORIZACION_PERFIL.md
+- 📝 Refactorizado Profile.jsx con comentarios detallados
+- 🐛 Bugs corregidos:
+  - Email editable cuando no se puede modificar
+  - Validación innecesaria de email
+  - Estructura de botones mejorada
+  - Avatar con tamaño fijo
+- 🎯 Documentados conceptos de formularios controlados
+- 📚 Agregada guía completa de estado global y comunicación padre-hijo
+- 🔧 Actualizado índice de documentación
+
+### 30 de Noviembre, 2025 - Mañana
 - ✨ **NUEVO:** FLUJO_COMPLETO_SESIONES.md
 - ✨ **NUEVO:** RESUMEN_REFACTORIZACION_SESIONES.md
 - 📝 Refactorizados Sessions.jsx y SessionCard.jsx con comentarios detallados
@@ -300,6 +396,18 @@ Usa los resúmenes de refactorización para referencia rápida:
 ### "¿Cómo se hace el login?"
 → **FLUJO_LOGIN_COMPLETO.md**
 
+### "¿Cómo funcionan las colecciones?"
+→ **FLUJO_COMPLETO_COLECCIONES.md**
+
+### "¿Cómo funcionan las sesiones de lectura?"
+→ **FLUJO_COMPLETO_SESIONES.md**
+
+### "¿Cómo editar el perfil de usuario?"
+→ **FLUJO_COMPLETO_PERFIL.md** ⭐ NUEVO
+
+### "¿Cómo funcionan los formularios en React?"
+→ **FLUJO_COMPLETO_PERFIL.md** (explicación detallada de formularios controlados) ⭐ NUEVO
+
 ### "Voy a agregar una nueva funcionalidad a los libros"
 1. Lee **FLUJO_COMPLETO_LIBROS.md** - Sección del flujo similar
 2. Lee **RESUMEN_REFACTORIZACION_LIBROS.md** - Patrones a seguir
@@ -307,7 +415,9 @@ Usa los resúmenes de refactorización para referencia rápida:
 
 ### "Tengo que estudiar para un examen"
 1. **FLUJO_COMPLETO_LIBROS.md** - Sección "Resumen para Estudiar"
-2. **FLUJO_COMPLETO_LIBROS.md** - Preguntas de Autoevaluación
+2. **FLUJO_COMPLETO_COLECCIONES.md** - Sección "Resumen para Estudiar"
+3. **FLUJO_COMPLETO_PERFIL.md** - Sección "Resumen para Estudiar" ⭐ NUEVO
+4. **FLUJO_COMPLETO_SESIONES.md** - Sección "Resumen para Estudiar"
 
 ### "Necesito hacer code review"
 → Revisa los **RESUMEN_REFACTORIZACION** para conocer los patrones
@@ -320,13 +430,13 @@ Usa los resúmenes de refactorización para referencia rápida:
 |--------|----------------|-----------------|------------------|
 | 🔐 Autenticación | ✅ | ✅ | ✅ |
 | 📚 Libros | ✅ | ✅ | ✅ |
-| 🗂️ Colecciones | ⏳ | ⏳ | ⏳ |
-| ⏱️ Sesiones | ⏳ | ⏳ | ⏳ |
+| 🗂️ Colecciones | ✅ | ✅ | ✅ |
+| ⏱️ Sesiones | ✅ | ✅ | ✅ |
+| 👤 Perfil | ✅ | ✅ | ✅ |
 | 📊 Estadísticas | 📝 | 📝 | 📝 |
 
 **Leyenda:**
 - ✅ Completado
-- ⏳ En progreso
 - 📝 Pendiente
 
 ---
