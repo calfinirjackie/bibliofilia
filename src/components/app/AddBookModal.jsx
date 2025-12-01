@@ -45,7 +45,7 @@ function AddBookModal({ show, onHide, onBookAdded }) {
     title: '',
     author: '',
     totalPages: '',
-    format: 'physical',
+    format: 'fisico',
     isbn: '',
     publishYear: ''
   })
@@ -72,7 +72,7 @@ function AddBookModal({ show, onHide, onBookAdded }) {
       title: '',
       author: '',
       totalPages: '',
-      format: 'physical',
+      format: 'fisico',
       isbn: '',
       publishYear: ''
     })
@@ -514,7 +514,7 @@ function AddBookModal({ show, onHide, onBookAdded }) {
                         value={bookForm.format}
                         onChange={handleFormChange}
                       >
-                        <option value="physical">Físico</option>
+                        <option value="fisico">Físico</option>
                         <option value="digital">Digital</option>
                       </select>
                     </div>

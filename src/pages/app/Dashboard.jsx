@@ -106,7 +106,7 @@ function Dashboard({ user }) {
           <div className="col-md-4 mb-3">
             <div className="card h-100 border-0 shadow-sm">
               <div className="card-body text-center">
-                <div className="text-success mb-2">
+                <div className="text-secondary mb-2">
                   <i className="bi-book display-4"></i>
                 </div>
                 <h3 className="h4 mb-1">{stats && stats.booksInProgress || 0}</h3>
@@ -118,7 +118,7 @@ function Dashboard({ user }) {
           <div className="col-md-4 mb-3">
             <div className="card h-100 border-0 shadow-sm">
               <div className="card-body text-center">
-                <div className="text-info mb-2">
+                <div className="text-secondary mb-2">
                   <i className="bi-check-circle display-4"></i>
                 </div>
                 <h3 className="h4 mb-1">{stats && stats.booksCompleted || 0}</h3>
@@ -139,8 +139,8 @@ function Dashboard({ user }) {
                 {recentSession ? (
                   <div className="d-flex align-items-center">
                     <div className="flex-shrink-0 me-3">
-                      <div className="bg-primary bg-opacity-10 rounded p-3">
-                        <i className="bi-book text-primary fs-4"></i>
+                      <div className="bg-secondary bg-opacity-10 rounded p-3">
+                        <i className="bi-book text-secondary fs-4"></i>
                       </div>
                     </div>
                     <div className="flex-grow-1">

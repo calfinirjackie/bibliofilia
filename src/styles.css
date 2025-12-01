@@ -324,3 +324,418 @@ footer a:hover {
   color: var(--brand-primary) !important;
 }
 
+/* ===================================
+   ESTILOS GLOBALES PARA LA APLICACIÓN
+   =================================== */
+
+/* Botones primarios de la aplicación */
+.btn-primary {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+  box-shadow: 0 4px 12px rgba(201, 199, 232, 0.4);
+}
+
+.btn-primary:focus {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(191, 227, 208, 0.25);
+}
+
+.btn-primary:active {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+}
+
+.btn-primary:disabled {
+  background-color: rgba(191, 227, 208, 0.5) !important;
+  border-color: rgba(191, 227, 208, 0.5) !important;
+  opacity: 0.65;
+}
+
+/* Botones secundarios */
+.btn-secondary {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Botones outline */
+.btn-outline-primary {
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-primary) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-secondary) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover:not(:disabled) {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+}
+
+.btn-outline-success {
+  border-color: var(--brand-success) !important;
+  color: var(--brand-success) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover:not(:disabled) {
+  background-color: var(--brand-success) !important;
+  border-color: var(--brand-success) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Botones de peligro/eliminar */
+.btn-danger {
+  background-color: var(--brand-danger) !important;
+  border-color: var(--brand-danger) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #f5a8a8 !important;
+  border-color: #f5a8a8 !important;
+  filter: brightness(0.9);
+}
+
+.btn-outline-danger {
+  border-color: var(--brand-danger) !important;
+  color: var(--brand-danger) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover:not(:disabled) {
+  background-color: var(--brand-danger) !important;
+  border-color: var(--brand-danger) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Botones de éxito */
+.btn-success {
+  background-color: var(--brand-success) !important;
+  border-color: var(--brand-success) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #b5e6c8 !important;
+  border-color: #b5e6c8 !important;
+  filter: brightness(0.95);
+}
+
+/* ===================================
+   ESTILOS PARA NAVBAR DE LA APLICACIÓN
+   =================================== */
+
+/* Header de la aplicación */
+.app-header .navbar-nav .nav-link {
+  color: var(--brand-text);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin: 0 0.25rem;
+}
+
+/* Hover en enlaces del navbar */
+.app-header .navbar-nav .nav-link:hover {
+  background-color: rgba(191, 227, 208, 0.2);
+  color: var(--brand-text);
+}
+
+/* Estado activo del navbar - mismo estilo que botones */
+.app-header .navbar-nav .nav-link.active {
+  background-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(191, 227, 208, 0.3);
+}
+
+/* Hover en el enlace activo */
+.app-header .navbar-nav .nav-link.active:hover {
+  background-color: var(--brand-secondary) !important;
+  box-shadow: 0 4px 12px rgba(201, 199, 232, 0.4);
+}
+
+/* Estilos para el sidebar móvil */
+.mobile-sidebar .nav-link {
+  color: var(--brand-text);
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.mobile-sidebar .nav-link:hover {
+  background-color: rgba(191, 227, 208, 0.2);
+}
+
+.mobile-sidebar .nav-link.active {
+  background-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+}
+
+/* ===================================
+   ESTILOS PARA CARDS DE LA APLICACIÓN
+   =================================== */
+
+/* Cards generales de la aplicación - fondo blanco para contraste */
+.card {
+  background-color: #FFFFFF !important;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Card headers transparentes pero mantienen el fondo blanco */
+.card-header {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(191, 227, 208, 0.2);
+}
+
+.card-header.bg-transparent {
+  background-color: transparent !important;
+}
+
+/* Card body mantiene el fondo blanco */
+.card-body {
+  background-color: #FFFFFF;
+}
+
+/* Cards en modales */
+.modal .card {
+  background-color: #FFFFFF !important;
+}
+
+/* Cards específicas para componentes */
+.book-card,
+.collection-card,
+.session-card,
+.stats-card {
+  background-color: #FFFFFF !important;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.book-card:hover,
+.collection-card:hover,
+.session-card:hover,
+.stats-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* List groups dentro de cards - fondo blanco */
+.card .list-group {
+  background-color: #FFFFFF !important;
+}
+
+.card .list-group-item {
+  background-color: #FFFFFF !important;
+  border-color: rgba(191, 227, 208, 0.15) !important;
+}
+
+.card .list-group-flush .list-group-item {
+  background-color: #FFFFFF !important;
+}
+
+/* ===================================
+   ESTILOS PARA BREADCRUMB Y ENLACES
+   =================================== */
+
+/* Breadcrumb - navegación de migas de pan */
+.breadcrumb {
+  background-color: transparent;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-item {
+  font-size: 0.9rem;
+}
+
+/* Enlaces del breadcrumb - mismo estilo que nav-links del landing */
+.breadcrumb-item a {
+  color: var(--brand-text) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--brand-primary) !important;
+  text-decoration: none;
+}
+
+/* Item activo del breadcrumb */
+.breadcrumb-item.active {
+  color: var(--brand-text);
+  font-weight: 400;
+}
+
+/* Separador del breadcrumb */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(43, 43, 43, 0.4);
+  content: "›";
+  font-size: 1.2rem;
+  padding: 0 0.5rem;
+}
+
+/* Enlaces generales de la aplicación */
+a {
+  color: var(--brand-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+
+/* Enlaces con clase específica de texto */
+.text-primary {
+  color: var(--brand-primary) !important;
+}
+
+.text-secondary {
+  color: var(--brand-secondary) !important;
+}
+
+/* ===================================
+   ESTILOS PARA BADGES Y BACKGROUNDS
+   =================================== */
+
+/* Badges con fondo lila (secondary) */
+.badge.bg-secondary {
+  background-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Badges con fondo verde menta (primary) */
+.badge.bg-primary {
+  background-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Badges con fondo verde éxito (success) */
+.badge.bg-success {
+  background-color: var(--brand-success) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Fondos con opacidad para elementos decorativos */
+.bg-primary.bg-opacity-10 {
+  background-color: rgba(191, 227, 208, 0.1) !important;
+}
+
+.bg-secondary.bg-opacity-10 {
+  background-color: rgba(201, 199, 232, 0.1) !important;
+}
+
+.bg-success.bg-opacity-10 {
+  background-color: rgba(199, 240, 216, 0.1) !important;
+}
+
+/* ===================================
+   ESTILOS PARA FILTROS Y BOTONES DE RADIO
+   =================================== */
+
+/* Botones de grupo (filtros) */
+.btn-group {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+}
+
+/* Botones outline cuando están en grupo */
+.btn-group .btn-outline-primary {
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Hover en botones de filtro */
+.btn-group .btn-outline-primary:hover {
+  background-color: rgba(191, 227, 208, 0.2) !important;
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+}
+
+/* Botón activo (cuando el radio está checked) */
+.btn-check:checked + .btn-outline-primary {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(191, 227, 208, 0.4);
+}
+
+/* Hover en botón activo */
+.btn-check:checked + .btn-outline-primary:hover {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+  box-shadow: 0 4px 12px rgba(201, 199, 232, 0.4);
+}
+
+/* Focus en botones de radio */
+.btn-check:focus + .btn-outline-primary {
+  box-shadow: 0 0 0 0.2rem rgba(191, 227, 208, 0.25);
+}
+
+/* Estilos para otros grupos de filtros similares */
+.btn-group .btn-outline-secondary {
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 500;
+}
+
+.btn-check:checked + .btn-outline-secondary {
+  background-color: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+  color: var(--brand-text) !important;
+  font-weight: 600;
+}
+

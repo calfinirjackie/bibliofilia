@@ -240,19 +240,33 @@ function Sessions() {
   }
 
   /**
+   * Obtiene los libros que no tienen sesiones iniciadas
+   * Compara los libros del usuario con las sesiones existentes
+   */
+  const getBooksWithoutSessions = () => {
+    const sessionBookIds = sessions.map(session => session.book.id)
+    return allBooks.filter(book => !sessionBookIds.includes(book.id))
+  }
+
+  /**
    * Filtra las sesiones según el filtro seleccionado
    *
    * Filtros disponibles:
    * - 'all': Mostrar todas las sesiones
+   * - 'not_started': Solo sesiones con estado 'not_started' + libros sin sesiones
    * - 'in_progress': Solo sesiones en curso
    * - 'completed': Solo sesiones terminadas
    */
   const filteredSessions = sessions.filter(session => {
     if (filter === 'all') return true
+    if (filter === 'not_started') return session.status === 'not_started'
     if (filter === 'in_progress') return session.status === 'in_progress'
     if (filter === 'completed') return session.status === 'completed'
     return true
   })
+
+  // Obtener libros sin sesiones para el filtro 'not_started'
+  const booksWithoutSessions = filter === 'not_started' ? getBooksWithoutSessions() : []
 
   /**
    * Filtra los libros para mostrar en el buscador
@@ -412,6 +426,18 @@ function Sessions() {
                     type="radio"
                     className="btn-check"
                     name="sessionFilter"
+                    id="filterNotStarted"
+                    checked={filter === 'not_started'}
+                    onChange={() => setFilter('not_started')}
+                  />
+                  <label className="btn btn-outline-primary" htmlFor="filterNotStarted">
+                    No iniciadas ({sessions.filter(s => s.status === 'not_started').length + (allBooks.length - sessions.length)})
+                  </label>
+
+                  <input
+                    type="radio"
+                    className="btn-check"
+                    name="sessionFilter"
                     id="filterInProgress"
                     checked={filter === 'in_progress'}
                     onChange={() => setFilter('in_progress')}
@@ -456,27 +482,83 @@ function Sessions() {
           </div>
         )}
 
-        {/* Sessions */}
-        {filteredSessions.length > 0 ? (
-          <div className="row">
-            {filteredSessions.map((session) => (
-              <div key={session.id} className="col-lg-6 mb-4">
-                <SessionCard 
-                  session={session}
-                  onSessionUpdated={handleSessionUpdated}
-                />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-5">
-            <div className="text-muted mb-4">
-              <i className="bi-clock-history display-1 opacity-25"></i>
+        {/* Sessions o libros sin iniciar */}
+        {filter === 'not_started' ? (
+          // Mostrar sesiones con estado 'not_started' + libros sin sesiones
+          (filteredSessions.length > 0 || booksWithoutSessions.length > 0) ? (
+            <div className="row">
+              {/* Primero mostrar las sesiones con estado 'not_started' */}
+              {filteredSessions.map((session) => (
+                <div key={session.id} className="col-lg-6 mb-4">
+                  <SessionCard
+                    session={session}
+                    onSessionUpdated={handleSessionUpdated}
+                  />
+                </div>
+              ))}
+
+              {/* Luego mostrar los libros sin sesiones */}
+              {booksWithoutSessions.map((book) => (
+                <div key={`book-${book.id}`} className="col-lg-6 mb-4">
+                  <div className="card h-100 border-0 shadow-sm">
+                    <div className="card-body">
+                      <div className="d-flex justify-content-between align-items-start mb-3">
+                        <div className="flex-grow-1">
+                          <h5 className="card-title mb-2">{book.title}</h5>
+                          <p className="text-muted mb-2">por {book.author}</p>
+                          <small className="text-muted">
+                            <i className="bi-book me-1"></i>
+                            {book.totalPages} páginas
+                          </small>
+                        </div>
+                        <span className="badge bg-secondary">No iniciado</span>
+                      </div>
+                      <button
+                        className="btn btn-primary w-100"
+                        onClick={() => handleStartReadingFromSearch(book)}
+                        disabled={isLoadingBooks}
+                      >
+                        <i className="bi-play-circle me-2"></i>
+                        Iniciar lectura
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-            {sessions.length === 0 ? (
-              <div>
-                <h3 className="h4 mb-3">Aún no tienes sesiones de lectura</h3>
-                <p className="text-muted mb-4">
+          ) : (
+            <div className="text-center py-5">
+              <div className="text-muted mb-4">
+                <i className="bi-check-circle display-1 opacity-25"></i>
+              </div>
+              <h3 className="h4 mb-3">Todos tus libros están en curso o finalizados</h3>
+              <p className="text-muted mb-4">
+                ¡Excelente! Has comenzado a leer todos los libros de tu biblioteca.
+              </p>
+            </div>
+          )
+        ) : (
+          // Mostrar sesiones filtradas (todas, en curso o finalizadas)
+          filteredSessions.length > 0 ? (
+            <div className="row">
+              {filteredSessions.map((session) => (
+                <div key={session.id} className="col-lg-6 mb-4">
+                  <SessionCard
+                    session={session}
+                    onSessionUpdated={handleSessionUpdated}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-5">
+              <div className="text-muted mb-4">
+                <i className="bi-clock-history display-1 opacity-25"></i>
+              </div>
+              {sessions.length === 0 ? (
+                <div>
+                  <h3 className="h4 mb-3">Aún no tienes sesiones de lectura</h3>
+                  <p className="text-muted mb-4">
                   Agrega libros a tu biblioteca y vuelve aquí para comenzar a registrar tu tiempo de lectura.
                 </p>
                 <a href="/app/library" className="btn btn-primary">
@@ -499,6 +581,7 @@ function Sessions() {
               </div>
             )}
           </div>
+          )
         )}
       </div>
     </div>

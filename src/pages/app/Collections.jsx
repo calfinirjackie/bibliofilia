@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { booksService } from '../../services/booksService'
 import CreateCollectionModal from '../../components/app/CreateCollectionModal'
+import EditCollectionModal from '../../components/app/EditCollectionModal'
 
 /**
  * Collections - Página principal de colecciones del usuario
@@ -32,6 +33,12 @@ function Collections() {
 
   // showCreateModal: Controla si se muestra el modal para crear una colección nueva
   const [showCreateModal, setShowCreateModal] = useState(false)
+
+  // showEditModal: Controla si se muestra el modal para editar una colección
+  const [showEditModal, setShowEditModal] = useState(false)
+
+  // collectionToEdit: Almacena la colección que se está editando
+  const [collectionToEdit, setCollectionToEdit] = useState(null)
 
   // ============================================================
   // EFECTOS (useEffect)
@@ -156,6 +163,30 @@ function Collections() {
     }
   }
 
+  /**
+   * Abre el modal de edición para una colección específica
+   *
+   * @param {Object} collection - La colección a editar
+   */
+  const handleOpenEditModal = (collection) => {
+    setCollectionToEdit(collection)
+    setShowEditModal(true)
+  }
+
+  /**
+   * Se ejecuta cuando se actualiza exitosamente una colección
+   *
+   * @param {Object} updatedCollection - La colección actualizada
+   */
+  const handleCollectionUpdated = (updatedCollection) => {
+    // Actualizamos la colección en el estado local
+    setCollections(prev =>
+      prev.map(c => c.id === updatedCollection.id ? updatedCollection : c)
+    )
+    setShowEditModal(false)
+    setCollectionToEdit(null)
+  }
+
   // ============================================================
   // RENDERIZADO CONDICIONAL - ESTADO DE CARGA
   // ============================================================
@@ -239,7 +270,7 @@ function Collections() {
                         )}
                       </div>
                       
-                      {/* Menú desplegable con opciones (actualmente solo "Eliminar") */}
+                      {/* Menú desplegable con opciones */}
                       <div className="dropdown">
                         <button 
                           className="btn btn-sm btn-outline-secondary"
@@ -250,6 +281,16 @@ function Collections() {
                           <i className="bi-three-dots-vertical"></i>
                         </button>
                         <ul className="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <button
+                              className="dropdown-item"
+                              onClick={() => handleOpenEditModal(collection)}
+                            >
+                              <i className="bi-pencil me-2"></i>
+                              Editar nombre
+                            </button>
+                          </li>
+                          <li><hr className="dropdown-divider" /></li>
                           <li>
                             <button 
                               className="dropdown-item text-danger"
@@ -336,6 +377,19 @@ function Collections() {
           show={showCreateModal}
           onHide={() => setShowCreateModal(false)}
           onCollectionCreated={handleCollectionCreated}
+        />
+
+        {/* ========== MODAL PARA EDITAR COLECCIÓN ========== */}
+        {/* Este modal se muestra cuando showEditModal es true */}
+        {/* Permite modificar el nombre de la colección */}
+        <EditCollectionModal
+          show={showEditModal}
+          onHide={() => {
+            setShowEditModal(false)
+            setCollectionToEdit(null)
+          }}
+          collection={collectionToEdit}
+          onCollectionUpdated={handleCollectionUpdated}
         />
       </div>
     </div>

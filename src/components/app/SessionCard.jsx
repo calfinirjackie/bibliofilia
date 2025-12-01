@@ -112,7 +112,7 @@ function SessionCard({ session, onSessionUpdated }) {
   const getStatusBadge = (status) => {
     const badges = {
       not_started: { class: 'bg-secondary', text: 'No iniciado' },
-      in_progress: { class: 'bg-warning', text: 'En curso' },
+      in_progress: { class: 'bg-secondary', text: 'En curso' },
       completed: { class: 'bg-success', text: 'Terminado' }
     }
     return badges[status] || badges.not_started

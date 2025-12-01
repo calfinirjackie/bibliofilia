@@ -241,9 +241,9 @@ function Profile({ user, token, onLogout, onUpdateUser }) {
                 {/* Avatar y datos principales (solo lectura) */}
                 <div className="text-center mb-4">
                   {/* Placeholder del avatar (ícono de persona) */}
-                  <div className="avatar-placeholder bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                  <div className="avatar-placeholder bg-secondary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
                        style={{ width: '100px', height: '100px' }}>
-                    <i className="bi bi-person-fill text-primary" style={{ fontSize: '3rem' }}></i>
+                    <i className="bi bi-person-fill text-secondary" style={{ fontSize: '3rem' }}></i>
                   </div>
                   <h3 className="h4 mb-1">{user?.name}</h3>
                   <p className="text-muted mb-0">{user?.email}</p>

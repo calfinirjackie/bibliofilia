@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import logo from '../../assets/img/logo.svg'
+import logo from '../../assets/img/bibliofilia_logo.png'
 
 function AppHeader({ sidebarOpen, setSidebarOpen, user, onLogout }) {
   const location = useLocation()
@@ -25,7 +25,7 @@ function AppHeader({ sidebarOpen, setSidebarOpen, user, onLogout }) {
         <div className="container-fluid">
           {/* Logo */}
           <Link to="/app" className="navbar-brand d-flex align-items-center">
-            <img src={logo} alt="Bibliofilia" width="32" height="32" className="me-2" />
+            <img src={logo} alt="Bibliofilia" height="50" className="me-2" />
             <span className="fw-bold text-primary">Bibliofilia</span>
           </Link>
 

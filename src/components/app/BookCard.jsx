@@ -189,7 +189,7 @@ function BookCard({ book, onRemove, onUpdate, showInCollection = false, collecti
         {/* Portada del libro (placeholder con icono) */}
         <div className="text-center mb-3">
           <div className="book-cover-placeholder bg-light rounded d-flex align-items-center justify-content-center">
-            <i className={`${getFormatIcon(book.format)} text-muted fs-1`}></i>
+            <i className={`${getFormatIcon(book.format)} text-secondary fs-1`}></i>
           </div>
         </div>
 
@@ -208,7 +208,7 @@ function BookCard({ book, onRemove, onUpdate, showInCollection = false, collecti
           {/* Formato (físico o digital) */}
           <div className="mb-2">
             <small className="text-muted">
-              <i className={`${getFormatIcon(book.format)} me-1`}></i>
+              <i className={`${getFormatIcon(book.format)} text-secondary me-1`}></i>
               {book.format === 'DIGITAL' ? 'Digital' : 'Físico'}
             </small>
           </div>

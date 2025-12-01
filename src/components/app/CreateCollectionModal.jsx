@@ -225,27 +225,6 @@ function CreateCollectionModal({ show, onHide, onCollectionCreated }) {
                   <div className="invalid-feedback">{errors.name}</div>
                 )}
               </div>
-
-              {/* ========== CAMPO: DESCRIPCIÓN ========== */}
-              <div className="mb-3">
-                <label htmlFor="collectionDescription" className="form-label">
-                  Descripción (opcional)
-                </label>
-                <textarea
-                  className="form-control"
-                  id="collectionDescription"
-                  name="description"
-                  value={formData.description}
-                  onChange={handleChange}
-                  placeholder="Describe brevemente esta colección..."
-                  rows="3"
-                  maxLength={500}  // Límite de caracteres
-                ></textarea>
-                {/* Contador de caracteres */}
-                <div className="form-text">
-                  {formData.description.length}/500 caracteres
-                </div>
-              </div>
             </div>
 
             {/* ========== FOOTER CON BOTONES ========== */}

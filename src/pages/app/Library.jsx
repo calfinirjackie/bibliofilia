@@ -333,24 +333,6 @@ function Library() {
                     </div>
                   </div>
 
-                  {/* Status filter */}
-                  <div className="col-md-4">
-                    <label htmlFor="statusFilter" className="form-label visually-hidden">
-                      Estado de lectura
-                    </label>
-                    <select
-                      className="form-select"
-                      id="statusFilter"
-                      value={filters.status}
-                      onChange={(e) => handleFilterChange('status', e.target.value)}
-                    >
-                      <option value="all">Todos los estados</option>
-                      <option value="not_started">No iniciado</option>
-                      <option value="in_progress">En curso</option>
-                      <option value="completed">Terminado</option>
-                    </select>
-                  </div>
-
                   {/* Format filter */}
                   <div className="col-md-4">
                     <label htmlFor="formatFilter" className="form-label visually-hidden">

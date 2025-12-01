@@ -529,10 +529,10 @@ function Statistics() {
               <div className="col-md-3 mb-3">
                 <div className="card h-100 border-0 shadow-sm text-center">
                   <div className="card-body">
-                    <div className="text-warning mb-2">
+                    <div className="text-primary mb-2">
                       <i className="bi-book-half display-4"></i>
                     </div>
-                    <h3 className="h2 mb-1 text-warning">{stats.booksInProgress || 0}</h3>
+                    <h3 className="h2 mb-1 text-primary">{stats.booksInProgress || 0}</h3>
                     <p className="text-muted mb-0">Libros en curso</p>
                   </div>
                 </div>
@@ -543,10 +543,10 @@ function Statistics() {
               <div className="col-md-3 mb-3">
                 <div className="card h-100 border-0 shadow-sm text-center">
                   <div className="card-body">
-                    <div className="text-success mb-2">
+                    <div className="text-secondary mb-2">
                       <i className="bi-check-circle display-4"></i>
                     </div>
-                    <h3 className="h2 mb-1 text-success">{stats.booksCompleted || 0}</h3>
+                    <h3 className="h2 mb-1 text-secondary">{stats.booksCompleted || 0}</h3>
                     <p className="text-muted mb-0">Libros terminados</p>
                   </div>
                 </div>
